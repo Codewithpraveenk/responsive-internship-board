@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <title>Internship Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to internships</a>
+  <header class="top"><div class="wrap brand"><span aria-hidden="true">↗</span> Internship Board</div></header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Find your next<br>internship<span>.</span></h1>
+        <p>Explore opportunities in engineering, design, data, and more.</p>
+      </div>
+    </section>
+    <search class="filters" aria-label="Filter internships">
+      <div class="field"><label for="query">Search internships</label><input id="query" type="search" placeholder="Role, company, or skill"></div>
+      <div class="field"><label for="domain">Domain</label><select id="domain"><option value="">All domains</option></select></div>
+      <button id="clear" type="button">Clear filters</button>
+    </search>
+    <section aria-labelledby="results-title">
+      <div class="results-heading"><h2 id="results-title">Open roles</h2><p id="status" role="status">Loading internships…</p></div>
+      <div id="notice" class="notice" hidden>
+        <h3 id="notice-title"></h3><p id="notice-copy"></p><button id="retry" type="button" hidden>Try again</button>
+      </div>
+      <ul id="results" class="cards"></ul>
+      <noscript><p>Enable JavaScript to load and filter internships.</p></noscript>
+    </section>
+  </main>
+  <footer class="wrap">Demo listings use fictional employers and roles.</footer>
+  <template id="card-template">
+    <li><article class="card">
+      <div class="card-top"><span class="badge" data-field="domain"></span><span class="mode" data-field="mode"></span></div>
+      <h3 data-field="title"></h3><p class="company" data-field="employer"></p>
+      <p class="description" data-field="description"></p>
+      <p class="meta"><span data-field="location"></span><span data-field="duration"></span></p>
+    </article></li>
+  </template>
+</body>
+</html>
